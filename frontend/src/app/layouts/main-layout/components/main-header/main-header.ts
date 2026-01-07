@@ -1,11 +1,11 @@
 import { Component, ElementRef, HostListener, signal, viewChild } from '@angular/core';
-import { Button } from "../../../../shared/components/button/button";
 import { RouterLink } from '@angular/router';
-import { Backdrop } from "../../../../shared/components/backdrop/backdrop";
+import { HlmButtonImports } from '@spartan-ng/helm/button';
+
 
 @Component({
   selector: 'app-main-header',
-  imports: [Button, RouterLink, Backdrop],
+  imports: [RouterLink, HlmButtonImports],
   templateUrl: './main-header.html',
 })
 export class MainHeader {

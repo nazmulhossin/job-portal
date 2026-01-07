@@ -1,21 +1,22 @@
 <header>
-  <nav class="fixed w-full bg-background-surface shadow-sm z-10">
+  <nav class="fixed w-full bg-header shadow-sm z-10">
     <div class="custom-container px-4 sm:px-6 lg:px-8">
       <div class="flex justify-between items-center h-16">
         <div class="flex items-center gap-2">
           <a routerLink="/"><img src="hire-me-logo.png" alt="HireMe Logo" class="h-8"></a>
         </div>
-        <div class="text-text-secondary hidden md:flex gap-8">
-          <a href="#features">Browse Jobs</a>
-          <a href="#how-it-works">Career</a>
-          <a href="#about">Contact</a>
+        <div class="hidden md:flex gap-8">
+          <a routerLink="/home" class="hover:text-primary">Home</a>
+          <a href="#features" class="hover:text-primary">Browse Jobs</a>
+          <a href="#how-it-works" class="hover:text-primary">Career</a>
+          <a href="#about" class="hover:text-primary">Contact</a>
         </div>
 
         <div class="flex gap-3 relative">
-          <app-button (clicked)="toggleAccountMenu()">Login/Register</app-button>
+          <button hlmBtn (click)="toggleAccountMenu()">Login/Register</button>
 
           @if (showAccountMenu()) {
-          <div class="absolute right-0 mt-12 w-95 bg-background-surface border border-border-default rounded-md shadow-lg p-5 space-y-3"
+          <div class="absolute right-0 mt-12 w-95 bg-header border border-border rounded-md shadow-lg p-5 space-y-3"
             #accountMenu>
             <div class="flex items-start gap-4 bg-primary-light/20 p-3 rounded-md">
               <div
@@ -24,7 +25,7 @@
               </div>
 
               <div>
-                <h4 class="font-semibold text-text-primary text-sm tracking-wide">
+                <h4 class="font-semibold text-sm tracking-wide">
                   JOB SEEKER ACCOUNT
                 </h4>
                 <p class="text-sm text-text-tertiary mt-1">
@@ -33,24 +34,24 @@
 
                 <div class="flex gap-4 mt-2">
                   <a routerLink="/login" (click)="showAccountMenu.set(false)">
-                    <app-button [size]="'md'">Login</app-button>
+                    <button hlmBtn size="sm">Login</button>
                   </a>
 
                   <a routerLink="/register" (click)="showAccountMenu.set(false)">
-                    <app-button [variant]="'primary-outline'" [size]="'md'">Create Account</app-button>
+                    <button hlmBtn variant="brand-primary-outline" size="sm">Create Account</button>
                   </a>
                 </div>
               </div>
             </div>
 
-            <div class="flex items-start gap-4 bg-secondary-light/20 p-3 rounded-md">
+            <div class="flex items-start gap-4 bg-brand-secondary-light/20 p-3 rounded-md">
               <div
-                class="flex justify-center items-center bg-secondary-light/70 text-secondary rounded-full w-15 h-15 shrink-0">
+                class="flex justify-center items-center bg-brand-secondary-light/70 text-brand-secondary rounded-full w-15 h-15 shrink-0">
                 <i class="fa-solid fa-user-tie text-3xl"></i>
               </div>
 
               <div>
-                <h4 class="font-semibold text-text-primary text-sm tracking-wide">
+                <h4 class="font-semibold text-sm tracking-wide">
                   RECRUITER ACCOUNT
                 </h4>
                 <p class="text-sm text-text-tertiary mt-1">
@@ -59,11 +60,11 @@
 
                 <div class="flex gap-4 mt-2">
                   <a routerLink="/login" (click)="showAccountMenu.set(false)">
-                    <app-button [variant]="'secondary'" [size]="'md'">Login</app-button>
+                    <button hlmBtn variant="brand-secondary" size="sm">Login</button>
                   </a>
                   
                   <a routerLink="recruiter/register" (click)="showAccountMenu.set(false)">
-                    <app-button [variant]="'secondary-outline'" [size]="'md'">Create Account</app-button>
+                    <button hlmBtn variant="brand-secondary-outline" size="sm">Create Account</button>
                   </a>
                 </div>
               </div>
@@ -95,11 +96,10 @@
       </div>
 
       <div class="flex flex-col gap-4 p-5 text-text-secondary">
-        <a href="#features" (click)="showMobileMenu.set(false)">Browse Jobs</a>
-        <a href="#how-it-works" (click)="showMobileMenu.set(false)">Career</a>
-        <a href="#about" (click)="showMobileMenu.set(false)">Contact</a>
+        <a href="#features" class="hover:text-primary" (click)="showMobileMenu.set(false)">Browse Jobs</a>
+        <a href="#how-it-works" class="hover:text-primary" (click)="showMobileMenu.set(false)">Career</a>
+        <a href="#about" class="hover:text-primary" (click)="showMobileMenu.set(false)">Contact</a>
       </div>
     </div>
   </div>
-  <app-backdrop [visible]="showMobileMenu()" (backdropClick)="showMobileMenu.set(false)"></app-backdrop>
 </header>

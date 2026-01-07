@@ -11,14 +11,12 @@ export const routes: Routes = [
     path: '',
     component: MainLayout,
     children: [
-      { path: '', redirectTo: 'home', pathMatch: 'full' },
-      { path: 'home', component: Home },
-      { path: 'job-list', component: JobList},
-      { path: 'login', component: Login},
-      { path: 'register', component: JobSeekerRegister},
-      { path: 'recruiter/register', component: RecruiterRegister}
+      { path: '', component: Home },
+      { path: 'home', component: Home, title: 'Home' },
+      { path: 'job-list', component: JobList, title: 'Job List' },
+      { path: 'login', component: Login, title: 'Login' },
+      { path: 'register', component: JobSeekerRegister, title: 'Create Account' },
+      { path: 'recruiter/register', component: RecruiterRegister, title: 'Create Account (Recruiter)' }
     ]
   },
-  
-
 ];

@@ -1,14 +1,13 @@
 import { Component } from '@angular/core';
-import { Card } from "../../../shared/components/card/card";
-import { CardHeader } from "../../../shared/components/card/card-header";
-import { CardTitle } from "../../../shared/components/card/card-title";
-import { CardDescription } from "../../../shared/components/card/card-description";
-import { CardContent } from "../../../shared/components/card/card-content";
-import { Input } from "../../../shared/components/input/input";
+import { HlmButtonImports } from '@spartan-ng/helm/button';
+import { HlmCardImports } from '@spartan-ng/helm/card';
+import { HlmInputImports } from '@spartan-ng/helm/input';
+import { HlmLabelImports } from '@spartan-ng/helm/label';
+import { RouterLink } from "@angular/router";
 
 @Component({
   selector: 'app-login',
-  imports: [Card, CardHeader, CardTitle, CardDescription, CardContent, Input],
+  imports: [HlmCardImports, HlmLabelImports, HlmInputImports, HlmButtonImports, RouterLink],
   templateUrl: './login.html',
 })
 export class Login {
