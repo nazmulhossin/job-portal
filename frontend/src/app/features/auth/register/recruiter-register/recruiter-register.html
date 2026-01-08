@@ -1,1 +1,162 @@
-<p>recruiter-register works!</p>
+<div class="flex min-h-svh w-full justify-center p-4 md:p-10">
+  <div class="w-full max-w-5xl">
+    <div hlmCard>
+      <div hlmCardHeader class="text-center">
+        <h3 hlmCardTitle class="text-2xl">Create your account</h3>
+        <p hlmCardDescription>Fill in the form below to create your account</p>
+      </div>
+
+      <div hlmCardContent>
+        <form class="flex flex-col gap-6 md:px-2" [formGroup]="signupForm" (ngSubmit)="onSubmit()">
+          <div>
+            <h4 class="font-semibold text-[18px]">User Credentials</h4>
+            <hlm-separator class="my-2 h-1" />
+            <div class="grid grid-cols-3 gap-6 mt-1">
+              <!-- Username -->
+              <hlm-form-field>
+                <label hlmLabel>Username</label>
+                <input hlmInput formControlName="username" type="text" placeholder="Choose a username" />
+
+                @if (signupForm.get('username')?.hasError('required')) {
+                <hlm-error>Full name is required</hlm-error>
+                }
+                @if (signupForm.get('username')?.hasError('minlength')) {
+                <hlm-error>Full name must be at least 3 characters</hlm-error>
+                }
+              </hlm-form-field>
+
+              <!-- Password -->
+              <hlm-form-field>
+                <label hlmLabel>Password</label>
+                <input hlmInput formControlName="password" type="password" placeholder="Enter your password" />
+
+                @if (signupForm.get('password')?.hasError('required')) {
+                <hlm-error>Password is required</hlm-error>
+                }
+                @if (signupForm.get('password')?.hasError('minlength')) {
+                <hlm-error>Password must be at least 8 characters</hlm-error>
+                }
+              </hlm-form-field>
+
+              <!-- Confirm Password -->
+              <hlm-form-field>
+                <label hlmLabel>Confirm Password</label>
+                <input hlmInput formControlName="confirmPassword" type="password" placeholder="Confirm your password" />
+
+                @if (signupForm.get('confirmPassword')?.hasError('required')) {
+                <hlm-error>Confirmation is required</hlm-error>
+                }
+                @if (signupForm.hasError('passwordMismatch')) {
+                <hlm-error>Passwords do not match</hlm-error>
+                }
+              </hlm-form-field>
+            </div>
+          </div>
+
+          <div>
+            <h4 class="font-semibold text-[18px]">Contact Person Information</h4>
+            <hlm-separator class="my-2 h-1" />
+
+            <div class="grid grid-cols-3 gap-6 mt-1">
+              <!-- Contact Person's Name -->
+              <hlm-form-field>
+                <label hlmLabel for="contactName">Contact Person's Name</label>
+                <input id="contactName" hlmInput formControlName="contactName" type="text" placeholder="Full name" />
+              </hlm-form-field>
+
+              <!-- Contact Person's Designation -->
+              <hlm-form-field>
+                <label hlmLabel for="designation">Contact Person's Designation</label>
+                <input id="designation" hlmInput formControlName="designation" type="text"
+                  placeholder="e.g., HR Manager" />
+              </hlm-form-field>
+
+              <!-- Contact Person's Email -->
+              <hlm-form-field>
+                <label hlmLabel for="contactEmail">Contact Person's Email</label>
+                <input id="contactEmail" hlmInput formControlName="contactEmail" type="email"
+                  placeholder="email@example.com" />
+              </hlm-form-field>
+
+              <!-- Contact Person's Mobile -->
+              <hlm-form-field>
+                <label hlmLabel for="contactMobile">Contact Person's Mobile</label>
+                <input id="contactMobile" hlmInput formControlName="contactMobile" type="tel"
+                  placeholder="01xxxxxxxxxx" />
+              </hlm-form-field>
+            </div>
+          </div>
+
+          <div>
+            <h4 class="text-[18px] font-semibold">Tell Us About Your Company</h4>
+            <hlm-separator class="my-2 h-1" />
+            <div class="grid grid-cols-3 gap-6 mt-1">
+              <!-- Company Name -->
+              <hlm-form-field>
+                <label hlmLabel>Company Name</label>
+                <input hlmInput formControlName="companyName" type="text" placeholder="Your company name" />
+              </hlm-form-field>
+
+              <!-- Year of Establishment -->
+              <hlm-form-field>
+                <label hlmLabel>Year of Establishment</label>
+                <input hlmInput formControlName="yearEstablished" type="text" placeholder="e.g., 2010" />
+              </hlm-form-field>
+
+              <!-- Number of Employees -->
+              <hlm-form-field>
+                <label hlmLabel>Number of Employees</label>
+                <input id="numEmployees" hlmInput formControlName="numEmployees" type="text"
+                  placeholder="e.g., 50-100" />
+              </hlm-form-field>
+
+              <!-- Company Address -->
+              <hlm-form-field>
+                <label hlmLabel>Company Address</label>
+                <textarea hlmTextarea formControlName="companyAddress" rows="3" placeholder="Full address"></textarea>
+              </hlm-form-field>
+
+              <!-- Company Detail -->
+              <hlm-form-field>
+                <label hlmLabel>Company Detail</label>
+                <textarea hlmTextarea formControlName="companyDetail" rows="5"
+                  placeholder="Brief description of your company"></textarea>
+              </hlm-form-field>
+
+              <!-- Company Type -->
+              <hlm-form-field>
+                <label hlmLabel for="companyType">Company Type</label>
+                <brn-select formControlName="companyType" placeholder="Select company type">
+                  <hlm-select-trigger class="w-full">
+                    <hlm-select-value />
+                  </hlm-select-trigger>
+                  <hlm-select-content>
+                    <hlm-option value="private">Private Limited</hlm-option>
+                    <hlm-option value="public">Public Limited</hlm-option>
+                    <hlm-option value="partnership">Partnership</hlm-option>
+                    <hlm-option value="sole">Sole Proprietorship</hlm-option>
+                    <hlm-option value="nonprofit">Non-Profit</hlm-option>
+                    <hlm-option value="government">Government</hlm-option>
+                    <hlm-option value="other">Other</hlm-option>
+                  </hlm-select-content>
+                </brn-select>
+              </hlm-form-field>
+            </div>
+          </div>
+
+          <div class="flex justify-end">
+            <button hlmBtn type="submit" [disabled]="signupForm.invalid" class="w-fit">
+              Create Account
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <div hlmCardFooter class="flex-col items-end">
+        <p class="text-sm text-muted-foreground"> Already have an account?
+          <a routerLink="/login" class="link">Login</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,1 +1,132 @@
-<p>job-seeker-register works!</p>
+<div class="flex min-h-svh w-full justify-center p-4 md:p-10">
+  <div class="w-full max-w-2xl">
+    <div hlmCard>
+      <div hlmCardHeader class="text-center">
+        <h3 hlmCardTitle class="text-2xl">Create your account</h3>
+        <p hlmCardDescription>Fill in the form below to create your account</p>
+      </div>
+
+      <div hlmCardContent>
+        <form class="flex flex-col gap-6 md:px-2" [formGroup]="signupForm" (ngSubmit)="onSubmit()">
+          <div class="grid grid-cols-2 gap-8">
+            <!-- Full Name -->
+            <hlm-form-field>
+              <label hlmLabel for="fullName">Full Name</label>
+              <input id="fullName" hlmInput formControlName="fullName" type="text" placeholder="Enter your full name" />
+
+              @if (signupForm.get('fullName')?.hasError('required')) {
+              <hlm-error>Full name is required</hlm-error>
+              }
+              @if (signupForm.get('fullName')?.hasError('minlength')) {
+              <hlm-error>Full name must be at least 3 characters</hlm-error>
+              }
+            </hlm-form-field>
+
+            <!-- Email Address -->
+            <hlm-form-field>
+              <label hlmLabel for="email">Email</label>
+              <input id="email" hlmInput formControlName="email" type="email" placeholder="Enter your email" />
+
+              @if (signupForm.get('email')?.hasError('required')) {
+              <hlm-error>Email is required</hlm-error>
+              }
+              @if (signupForm.get('email')?.hasError('email')) {
+              <hlm-error>Invalid email format</hlm-error>
+              }
+            </hlm-form-field>
+          </div>
+
+          <div class="grid grid-cols-2 gap-6">
+            <!-- Phone Number -->
+            <hlm-form-field>
+              <label hlmLabel for="phone">Phone Number</label>
+              <input id="phone" hlmInput formControlName="phone" type="tel" placeholder="Enter your phone number" />
+
+              @if (signupForm.get('phone')?.hasError('required')) {
+              <hlm-error>Phone number is required</hlm-error>
+              }
+              @if (signupForm.get('phone')?.hasError('pattern')) {
+              <hlm-error>Invalid phone number format (e.g., +1xxxxxxxxxx)</hlm-error>
+              }
+            </hlm-form-field>
+
+            <!-- Select your skill -->
+            <hlm-form-field>
+              <label hlmLabel for="skill">Select your skill</label>
+              <brn-select formControlName="skill" placeholder="Select a skill">
+                <hlm-select-trigger class="w-full">
+                  <hlm-select-value />
+                </hlm-select-trigger>
+                <hlm-select-content>
+                  <hlm-option value="angular">Angular</hlm-option>
+                  <hlm-option value="react">React</hlm-option>
+                  <hlm-option value="vue">Vue</hlm-option>
+                  <hlm-option value="nodejs">Node.js</hlm-option>
+                </hlm-select-content>
+              </brn-select>
+
+              @if (signupForm.get('skill')?.hasError('required')) {
+              <hlm-error>Skill is required</hlm-error>
+              }
+            </hlm-form-field>
+          </div>
+
+          <div class="grid grid-cols-2 gap-8">
+            <!-- Password -->
+            <hlm-form-field>
+              <label hlmLabel for="password">Password</label>
+              <input id="password" hlmInput formControlName="password" type="password"
+                placeholder="Enter your password" />
+
+              @if (signupForm.get('password')?.hasError('required')) {
+              <hlm-error>Password is required</hlm-error>
+              }
+              @if (signupForm.get('password')?.hasError('minlength')) {
+              <hlm-error>Password must be at least 8 characters</hlm-error>
+              }
+            </hlm-form-field>
+
+            <!-- Confirm Password -->
+            <hlm-form-field>
+              <label hlmLabel for="confirmPassword">Confirm Password</label>
+              <input id="confirmPassword" hlmInput formControlName="confirmPassword" type="password"
+                placeholder="Confirm your password" />
+
+              @if (signupForm.get('confirmPassword')?.hasError('required')) {
+              <hlm-error>Confirmation is required</hlm-error>
+              }
+              @if (signupForm.hasError('passwordMismatch')) {
+              <hlm-error>Passwords do not match</hlm-error>
+              }
+            </hlm-form-field>
+          </div>
+
+
+
+
+          <!-- Terms Checkbox -->
+          <!-- <hlm-form-field class="flex items-center space-x-2">
+            <hlm-checkbox id="terms" formControlName="terms"></hlm-checkbox>
+            <label hlmLabel for="terms">I agree to the HireMe Terms of use, Terms & Conditions</label>
+
+            @if (signupForm.get('terms')?.hasError('required')) {
+            <hlm-error>You must agree to the terms</hlm-error>
+            }
+          </hlm-form-field> -->
+
+          <div class="flex justify-end">
+            <button hlmBtn type="submit" [disabled]="signupForm.invalid" class="w-fit">
+              Create Account
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <div hlmCardFooter class="flex-col items-end">
+        <p class="text-sm text-muted-foreground"> Already have an account?
+          <a routerLink="/login" class="link">Login</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
