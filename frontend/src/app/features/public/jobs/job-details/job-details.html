@@ -1,0 +1,244 @@
+<div class="custom-container px-2 py-6 md:px-4 md:py-8 lg:px-6 lg:py-10">
+  <main class="bg-card p-3 mg:p-6 lg:p-8 rounded-sm border">
+    <!-- Job Header -->
+    <div>
+      <div class="text-primary text-2xl font-bold">Software Engineer - Full Stack Developer</div>
+      <div class="text-lg font-medium mt-1">Swing Phi Inc</div>
+
+      <div class="flex justify-between mt-8">
+        <div class="text-muted-foreground">
+          <i class="fas fa-calendar-alt"></i> Application Deadline: <span class="text-brand-secondary font-semibold">29
+            Jan 2026</span>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="flex flex-wrap gap-3 items-center">
+          <button hlmBtn class="rounded-sm"><i class="fas fa-paper-plane"></i> Apply Now</button>
+          <button hlmBtn variant="brand-primary-outline" class="rounded-sm"><i class="fas fa-heart"></i>Shortlist</button>
+
+          <div class="flex items-center gap-2 text-md border border-primary rounded-sm px-3 py-1.5">
+            <span>Share:</span>
+            <div class="flex items-center gap-2">
+              <a href="#" title="Share on Facebook"
+                class="bg-[#1877f2] size-5.5 text-xs text-white flex justify-center items-center rounded-full"><i
+                  class="fab fa-facebook-f"></i></a>
+              <a href="#" title="Share on LinkedIn"
+                class="bg-[#0077b5] size-5.5 text-xs text-white flex justify-center items-center rounded-full"><i
+                  class="fab fa-linkedin-in"></i></a>
+              <a href="#" title="Share on WhatsApp"
+                class="bg-[#25d366] size-5.5 text-xs text-white flex justify-center items-center rounded-full"><i
+                  class="fab fa-whatsapp"></i></a>
+            </div>
+          </div>
+
+          <button hlmBtn variant="brand-primary-outline" class="px-2 rounded-sm">
+            <i class="fas fa-print text-lg"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab Navigation -->
+    <div class="flex gap-6 overflow-x-auto border-b pb-3 mt-6 ">
+      <button class="tab-button active" onclick="switchTab('all')">
+        <i class="fas fa-th-list"></i> All
+      </button>
+      <button class="tab-button" onclick="switchTab('requirements')">
+        <i class="fas fa-list-check"></i> Requirements
+      </button>
+      <button class="tab-button" onclick="switchTab('responsibilities')">
+        <i class="fas fa-tasks"></i> Responsibilities
+      </button>
+      <button class="tab-button" onclick="switchTab('skills')">
+        <i class="fas fa-star"></i> Skills & Expertise
+      </button>
+      <button class="tab-button" onclick="switchTab('salary')">
+        <i class="fas fa-dollar-sign"></i> Salary & Benefits
+      </button>
+      <button class="tab-button" onclick="switchTab('company')">
+        <i class="fas fa-building"></i> Company Information
+      </button>
+    </div>
+
+    <!-- Summary Section -->
+    <div class="bg-muted px-6 py-4 border rounded-sm mt-4">
+      <h2 class="text-brand-secondary text-lg font-semibold m-0 p-0">Summary</h2>
+      <div class="grid grid-cols-3 text-md pt-3 pl-4 space-y-2">
+        <p><span>Vacancy: </span><span class="font-semibold">2</span></p>
+        <p><span>Salary: </span><span class="font-semibold">TK. 22000 - 35000 (Monthly)</span></p>
+        <p><span>Age: </span><span class="font-semibold">18 to 60 years</span></p>
+        <p><span>Experience: </span><span class="font-semibold">3 to 7 years</span></p>
+        <p><span>Location: </span><span class="font-semibold">Anywhere in Bangladesh</span></p>
+        <p><span>Published: </span><span class="font-semibold">31 Dec 2025</span></p>
+      </div>
+    </div>
+
+    <div class="tab-content active border px-6 py-1 rounded-sm mt-4">
+      <!-- Requirements Section -->
+      <section>
+        <h2 class="text-brand-secondary text-lg font-semibold py-2 border-b-2">Requirements</h2>
+
+        <h3 class="font-semibold mt-2">Education</h3>
+        <ul class="list-disc list-inside text-md mt-1 [&>li]:ml-4">
+          <li>Bachelor of Science (BSc) in Computer Science</li>
+        </ul>
+
+        <h3 class="font-semibold mt-2">Experience</h3>
+        <ul class="list-disc list-inside text-md mt-1 [&>li]:ml-4">
+          <li>3 to 7 years</li>
+          <li>The applicants should have experience in the following business area(s): Financial Technology (FinTech)
+            Startup</li>
+        </ul>
+
+        <h3 class="font-semibold mt-2">Additional Requirements</h3>
+        <ul class="list-disc list-inside text-md mt-1 [&>li]:ml-4">
+          <li>Age 18 to 60 years</li>
+        </ul>
+
+        <h3 class="font-semibold mt-2">Frontend Engineering</h3>
+        <ul class="list-disc list-inside text-md mt-1 [&>li]:ml-4">
+          <li>Strong proficiency in JavaScript</li>
+          <li>Experience building complex, data-driven interfaces with React or a modern framework (Next.js, Vue,
+            Angular)
+          </li>
+          <li>Solid understanding of HTML5, CSS3, and responsive layout principles</li>
+          <li>Experience managing complex application state (Redux, Context API or similar)</li>
+          <li>Ability to design and implement workflow-oriented UIs that consume REST APIs</li>
+        </ul>
+
+        <h3 class="font-semibold mt-2">Backend Engineering</h3>
+        <ul class="list-disc list-inside text-md mt-1 [&>li]:ml-4">
+          <li>Strong experience with Python in production environments</li>
+          <li>Hands-on experience with FastAPI, Django, or Flask</li>
+          <li>Design and implementation of RESTful APIs supporting internal tools and analyst workflows</li>
+          <li>Experience with authentication and authorization mechanisms (JWT, OAuth)</li>
+          <li>Working knowledge of asynchronous programming and background task processing</li>
+        </ul>
+
+        <h3 class="font-semibold mt-2">Data & Systems</h3>
+        <ul class="list-disc list-inside text-md mt-1 [&>li]:ml-4">
+          <li>Experience with relational databases such as PostgreSQL or MySQL</li>
+          <li>Familiarity with Redis or MongoDB for caching or event-driven storage</li>
+          <li>Database schema design with a focus on auditability and traceability</li>
+          <li>Query optimization for read-heavy and analytical workloads</li>
+        </ul>
+
+        <h3 class="font-semibold mt-2">DevOps & Engineering Practices</h3>
+        <ul class="list-disc list-inside text-md mt-1 [&>li]:ml-4">
+          <li>Proficiency with Git and collaborative development workflows</li>
+          <li>Experience containerizing services using Docker</li>
+          <li>Familiarity with CI/CD pipelines</li>
+          <li>Experience deploying and operating services on AWS, GCP, or Azure</li>
+        </ul>
+
+        <h3 class="font-semibold mt-2">Relevant Background (Nice to Have)
+        </h3>
+        <ul class="list-disc list-inside text-md mt-1 [&>li]:ml-4">
+          <li>Experience building internal tools or analysis platforms</li>
+          <li>Exposure to financial markets, trading systems, or compliance tooling</li>
+          <li>Familiarity with rule engines, alerting systems, or investigative workflows</li>
+          <li>Comfort working in regulated or high-reliability environments</li>
+        </ul>
+
+        <h3 class="font-semibold mt-2">Requirements</h3>
+        <ul class="list-disc list-inside text-md mt-1 [&>li]:ml-4">
+          <li>Senior or Staff level Software Engineer</li>
+          <li>3+ years of experience in software engineering (we will look at GitLab, etc)</li>
+          <li>Proven ability to own systems end-to-end and operate in production environments</li>
+        </ul>
+      </section>
+
+      <!-- Responsibilities Section -->
+      <section class="mt-4">
+        <h2 class="text-brand-secondary text-lg font-semibold py-2 mb-2 border-b-2">Responsibilities & Context</h2>
+        <p style="line-height: 1.6; margin-bottom: 1rem;">Swing Phi's builds market intelligence software for trade
+          surveillance and compliance teams operating under real regulatory pressure. We design automated workflows that
+          monitor trading activity, apply rule-based and AI-assisted detection, and surface clear, explainable signals
+          for
+          human analysis.</p>
+        <p style="line-height: 1.6; margin-bottom: 1rem;">We are not building dashboards for show. Our systems reduce
+          alert
+          noise, accelerate investigations, and integrate directly into how trade desks and compliance teams actually
+          operate. The product sits at the intersection of real-time data, regulatory logic, and analyst UX.</p>
+      </section>
+
+      <!-- Skills Section -->
+      <section class="mt-4">
+        <h2 class="text-brand-secondary text-lg font-semibold py-2 border-b-2">Skills & Expertise</h2>
+        <div style="margin: 1rem 0;">
+          <span class="skill-badge">AWS</span>
+          <span class="skill-badge">Frontend Development (Web)</span>
+          <span class="skill-badge">GCP</span>
+          <span class="skill-badge">Python</span>
+          <span class="skill-badge">React | Next.js</span>
+          <span class="skill-badge">mongoDB</span>
+          <span class="skill-badge">Integrations</span>
+          <span class="skill-badge">JavaScript | Dhtml | C#</span>
+        </div>
+      </section>
+
+      <!-- Compensation & Benefits Section -->
+      <section class="mt-4">
+        <h2 class="text-brand-secondary text-lg font-semibold py-2 border-b-2">Compensation & Other Benefits</h2>
+
+        <div>
+          <h3 class="font-semibold mb-3">Performance bonus</h3>
+          <ul class="list-disc list-inside text-gray-700 mb-6 space-y-2">
+            <li>Up to 25% performance-based bonus tied to company revenue milestones</li>
+          </ul>
+
+          <h3 class="font-semibold mb-3">Workplace</h3>
+          <p class="text-gray-700 mb-6">Work from home</p>
+
+          <h3 class="font-semibold mb-3">Employment Status</h3>
+          <p class="text-gray-700 mb-6">Full Time</p>
+
+          <h3 class="font-semibold mb-3">Job Location</h3>
+          <p class="text-gray-700">Anywhere in Bangladesh</p>
+        </div>
+      </section>
+    </div>
+
+    <!-- Highlights Section -->
+    <div class="bg-info-light/50 px-6 py-4 border border-info/50 rounded-sm mt-4">
+      <h2 class="text-brand-secondary text-lg font-semibold">Job Highlights</h2>
+      <ul class="list-disc list-inside text-md mt-2 [&>li]:ml-4">
+        <li>Build core product features from day one, not edge cases</li>
+        <li>High ownership with real influence on product and technical direction</li>
+        <li>Ship fast, iterate faster, and see your work used immediately</li>
+      </ul>
+    </div>
+
+    <!-- Company Information -->
+    <div class="bg-brand-secondary-light/40 px-6 py-4 border border-brand-secondary/30 rounded-sm mt-4">
+      <h2 class="text-brand-secondary text-lg font-semibold">Company Information</h2>
+      <div class="mt-3">
+        <h3 class="font-semibold mb-4">Swing Phi Inc</h3>
+        <p class="text-gray-700 mb-3"><strong>Address:</strong></p>
+        <p class="text-gray-700 mb-6">1401 Pennsylvania Ave Suite 105 #3070, Wilmington, DE 19806, USA</p>
+        <p class="text-gray-700 mb-3"><strong>Business:</strong></p>
+        <p class="text-gray-700 mb-6">We leverage AI and machine learning to provide real-time capital market research
+          and predictive analysis solutions tailored for retail and institutional investors. The platform simplifies
+          complex financial data by integrating economic indicators, technical algorithms, empowering users with
+          actionable insights for a data-driven decision-making process.</p>
+      </div>
+    </div>
+
+    <!-- Report This Job -->
+    <div class="bg-error-light px-6 py-4 border border-error/50 rounded-sm mt-4">
+      <h2 class="text-error-dark text-lg font-semibold">Report this Job / Company</h2>
+      <div class="mt-3">
+        <p class="text-gray-700 mb-2">
+          If the individual or organization advertising this job asks you for any money, or if you face any kind of
+          harassment (physical or mental) during the recruitment process, please inform us immediately or report the
+          job.
+          Do not pay any money to any individual or organization to get a job. Do not join a workplace if there is any
+          possibility of harassment (physical or mental) during employment. HireMe will not take responsibility for any
+          financial transactions or any harassment committed by the employer.
+        </p>
+        <p><strong>Phone:</strong> 01xxxxxxxxx</p>
+        <p><strong>Email:</strong> support@hireme.com</p>
+      </div>
+    </div>
+  </main>
+</div>

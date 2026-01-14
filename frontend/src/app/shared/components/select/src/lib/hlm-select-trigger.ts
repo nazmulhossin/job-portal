@@ -33,7 +33,7 @@ export const selectTriggerVariants = cva(
 			@if (_icon()) {
 				<ng-content select="ng-icon" />
 			} @else {
-				<ng-icon hlm size="sm" class="ml-2 flex-none" name="lucideChevronDown" />
+				<ng-icon hlm size="sm" class="ml-1 flex-none" name="lucideChevronDown" />
 			}
 		</button>
 	`,

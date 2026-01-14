@@ -13,8 +13,16 @@
   --color-brand-secondary-light: var(--brand-secondary-light);
   --color-brand-secondary-dark: var(--brand-secondary-dark);
 
+  --color-success: var(--success);
+  --color-success-dark: var(--success-dark);
+  --color-success-light: var(--success-light);
+  --color-info: var(--info);
+  --color-info-light: var(--info-light);
+  --color-error: var(--error);
+  --color-error-dark: var(--error-dark);
+  --color-error-light: var(--error-light);
+
   --color-header: var(--header);
-  --color-page: var(--page);
 
   --text-md: var(--text-md);
 }
@@ -23,7 +31,7 @@
   color-scheme: light;
 
   --radius: 0.625rem;
-  --background: oklch(1 0 0);
+  --background: #f8fafc;
   --foreground: #1F2937;
   --card: oklch(1 0 0);
   --card-foreground: #1F2937;
@@ -59,8 +67,23 @@
   --brand-secondary-dark: #f54900;
   --brand-secondary-light: #FED7AA;
 
+  --success: #28a745;
+  --success-dark: #1e7e34;
+  --success-light: #d4edda;
+  --warning: #ffc107;
+  --warning-dark: #d39e00;
+  --warning-light: #fff3cd;
+  --info: #17a2b8;
+  --info-dark: #117a8b;
+  --info-light: #d1ecf1;
+  --error: #dc3545;
+  --error-dark: #bd2130;
+  --error-light: #f8d7da;
+  --gray: #d1d5db;
+  --gray-dark: #6b7280;
+  --gray-light: #f9fafb;
+
   --header: #ffffff;
-  --page: #f8fafc;
 
   --text-md: 0.95rem;
 }
@@ -99,10 +122,11 @@
 @layer base {
   * {
     font-family: 'Inter', sans-serif;
+    @apply border-border outline-ring/50;
   }
 
   body {
-    @apply bg-page text-foreground;
+    @apply bg-background text-foreground;
   }
 
   a {
@@ -119,6 +143,7 @@
 }
 
 @layer components {
+
   /* ==gradient styles== */
   .gradient-brand-primary {
     background: linear-gradient(135deg, #0052CC 0%, #FF8C00 100%);

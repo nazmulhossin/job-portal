@@ -1,0 +1,76 @@
+<div class="flex h-screen">
+  <!-- Collapsible Sidebar Navigation -->
+  <div id="sidebar" class="sidebar bg-card transition-all  border-r overflow-y-auto"
+    [class.w-70]="!isSidebarCollapsed()" [class.w-20]="isSidebarCollapsed()">
+    <div class="p-6 flex items-center justify-between">
+      <img src="/hire-me-logo-icon.png" alt="HireMe" class="h-8">
+    </div>
+
+    <nav class="px-4 mt-8">
+      <ul class="sidebar-nav space-y-2">
+        <li>
+          <a href="#" class="active">
+            <i class="fas fa-home w-5"></i>
+            <span class="label transition-opacity duration-200" [class.opacity-0]="isSidebarCollapsed()"
+              [class.hidden]="isSidebarCollapsed()">Dashboard</span>
+          </a>
+        </li>
+        <li>
+          <a href="#jobs">
+            <i class="fas fa-briefcase w-5"></i>
+            <span class="label transition-opacity duration-200" [class.opacity-0]="isSidebarCollapsed()"
+              [class.hidden]="isSidebarCollapsed()">My Jobs</span>
+          </a>
+        </li>
+        <li>
+          <a href="#applicants">
+            <i class="fas fa-users w-5"></i>
+            <span class="label transition-opacity duration-200" [class.opacity-0]="isSidebarCollapsed()"
+              [class.hidden]="isSidebarCollapsed()">Applicants</span>
+          </a>
+        </li>
+        <li>
+          <a href="#analytics">
+            <i class="fas fa-chart-bar w-5"></i>
+            <span class="label transition-opacity duration-200" [class.opacity-0]="isSidebarCollapsed()"
+              [class.hidden]="isSidebarCollapsed()">Analytics</span>
+          </a>
+        </li>
+        <li>
+          <a href="#messages">
+            <i class="fas fa-envelope w-5"></i>
+            <span class="label transition-opacity duration-200" [class.opacity-0]="isSidebarCollapsed()"
+              [class.hidden]="isSidebarCollapsed()">Messages</span>
+          </a>
+        </li>
+        <li>
+          <a href="#settings">
+            <i class="fas fa-cog w-5"></i>
+            <span class="label transition-opacity duration-200" [class.opacity-0]="isSidebarCollapsed()"
+              [class.hidden]="isSidebarCollapsed()">Settings</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+
+  <div class="flex-1 overflow-auto">
+    <header class="bg-card border-b px-8 py-4 flex items-center justify-between sticky top-0 z-10">
+      <div class="flex gap-4">
+        <button id="sidebarToggle" class="text-gray-600 hover:text-gray-900" (click)="toggleSidebar()">
+          <i class="fas fa-bars"></i>
+        </button>
+        <h1 class="text-lg font-bold">Recruiter Dashboard</h1>
+      </div>
+      <div class="flex items-center gap-4">
+        <button>
+          <i class="fas fa-plus mr-2"></i> Create Job Post
+        </button>
+      </div>
+    </header>
+
+    <main class="p-6">
+      <router-outlet />
+    </main>
+  </div>
+</div>

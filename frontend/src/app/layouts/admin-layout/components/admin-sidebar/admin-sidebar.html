@@ -1,0 +1,31 @@
+<div hlmSidebarWrapper>
+  <hlm-sidebar>
+    <hlm-sidebar-header>
+      <ul hlmSidebarMenu>
+        <li hlmSidebarMenuItem>
+          <a hlmSidebarMenuButton size="lg" routerLink="/admin">
+            <div>
+              <img src="/hire-me-logo-icon-black-white.png" alt="hire-me-logo" class="h-8">
+            </div>
+
+            <div class="grid flex-1 text-left text-sm leading-tight">
+              <span class="truncate font-medium">HireMe</span>
+              <span class="truncate text-xs">Enterprise</span>
+            </div>
+          </a>
+        </li>
+      </ul>
+    </hlm-sidebar-header>
+
+    <hlm-sidebar-content>
+      <admin-nav-main [items]="data.navMain" />
+      <admin-nav-projects [projects]="data.projects" />
+      <admin-nav-secondary class="mt-auto" [items]="data.navSecondary" />
+    </hlm-sidebar-content>
+    
+    <hlm-sidebar-footer>
+      <admin-nav-user [user]="data.user" />
+    </hlm-sidebar-footer>
+  </hlm-sidebar>
+  <ng-content />
+</div>

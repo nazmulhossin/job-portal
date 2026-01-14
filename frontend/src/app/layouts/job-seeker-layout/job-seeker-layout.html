@@ -1,0 +1,37 @@
+<app-main-header></app-main-header>
+
+<div class="pt-16">
+  <div class="custom-container px-2 py-6 md:px-4 lg:px-6">
+    <div class="flex flex-col md:flex-row md:gap-4 lg:gap-6">
+      <aside class="bg-card w-full md:w-80 lg:90 h-fit rounded-lg border">
+        <!-- Sidebar header -->
+        <div class="p-6 flex flex-col items-center gap-1 border-b">
+          <div class="size-19 flex justify-center items-center border-2 border-gary-300 rounded-full">
+            <img src="/nazmul.jpg" alt="nazmul" class="size-17 rounded-full border">
+          </div>
+          <p class="font-semibold">Md Nazmul Hossain</p>
+        </div>
+
+        <div class="flex flex-col gap-2 px-3 py-4 text-gray-700">
+          <a variant="outline" role="listitem" href="#">
+            <button hlmBtn variant="ghost" class="w-full justify-baseline"><ng-icon
+                name="lucideLayoutDashboard" />Dashboard</button>
+          </a>
+          <a variant="outline" role="listitem" href="#">
+            <button hlmBtn variant="ghost" class="w-full justify-baseline"><ng-icon name="lucideUserRoundCog" />Manage
+              Profile</button>
+          </a>
+          <a variant="outline" role="listitem" href="#">
+            <button hlmBtn variant="ghost" class="w-full justify-baseline"><ng-icon name="lucideActivity" /> My
+              Activities</button>
+          </a>
+        </div>
+      </aside>
+      <main class="bg-card w-full lg:col-span-3 rounded-lg border">
+        <router-outlet></router-outlet>
+      </main>
+    </div>
+  </div>
+</div>
+
+<app-main-footer></app-main-footer>
